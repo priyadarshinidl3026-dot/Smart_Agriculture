@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Smart Agriculture System{% endblock %}
+{% block page_title %}Farm Operations Dashboard{% endblock %}
+{% block page_subtitle %}Live SQLite telemetry across crops, soil sensors, climate, and irrigation{% endblock %}
+
+{% block topbar_actions %}
+<button class="btn btn-outline btn-sm" id="refreshDashboardBtn" type="button">Refresh Data</button>
+<a href="{{ url_for('irrigation_page') }}" class="btn btn-primary btn-sm">Irrigation Control</a>
+{% endblock %}
+
+{% block content %}
+<section class="kpi-grid" id="kpiGrid">
+    <article class="card kpi-card">
+        <span class="kpi-label">Active Crops</span>
+        <strong class="kpi-value" id="kpiCrops">--</strong>
+        <span class="kpi-sub" id="kpiAcres">-- acres cultivated</span>
+    </article>
+    <article class="card kpi-card">
+        <span class="kpi-label">Avg Soil Moisture</span>
+        <strong class="kpi-value" id="kpiMoisture">--%</strong>
+        <span class="kpi-sub" id="kpiAccuracy">Sensor accuracy: --%</span>
+    </article>
+    <article class="card kpi-card">
+        <span class="kpi-label">Temp &amp; Humidity</span>
+        <strong class="kpi-value" id="kpiClimate">--°C / --%</strong>
+        <span class="kpi-sub" id="kpiCondition">Condition: --</span>
+    </article>
+    <article class="card kpi-card">
+        <span class="kpi-label">Irrigation Pump</span>
+        <strong class="kpi-value" id="kpiPump">--</strong>
+        <span class="kpi-sub" id="kpiWater">Total water: -- L</span>
+    </article>
+</section>
+
+<section class="grid-2">
+    <article class="card">
+        <div class="card-header">
+            <h3>Soil Moisture &amp; Accuracy Trend</h3>
+            <a href="{{ url_for('soil_page') }}" class="link-sm">View Soil &rarr;</a>
+        </div>
+        <div class="chart-box">
+            <canvas id="dashSoilChart" height="240"></canvas>
+        </div>
+    </article>
+
+    <article class="card">
+        <div class="card-header">
+            <h3>Temperature &amp; Humidity Trend</h3>
+            <a href="{{ url_for('climate_page') }}" class="link-sm">View Climate &rarr;</a>
+        </div>
+        <div class="chart-box">
+            <canvas id="dashClimateChart" height="240"></canvas>
+        </div>
+    </article>
+</section>
+
+<section class="grid-2">
+    <article class="card">
+        <div class="card-header">
+            <h3>Active Alerts &amp; Quick Pump Control</h3>
+            <span class="badge badge-info" id="pumpModeBadge">AUTO</span>
+        </div>
+        <div class="quick-pump-bar">
+            <div>
+                <p class="muted-text">Instant pump override for active zone</p>
+            </div>
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary btn-sm" id="quickPumpOn">Turn Pump ON</button>
+                <button type="button" class="btn btn-outline btn-sm" id="quickPumpOff">Turn Pump OFF</button>
+            </div>
+        </div>
+        <div class="alerts-list" id="dashAlerts">
+            <p class="muted-text">Loading alerts...</p>
+        </div>
+    </article>
+
+    <article class="card">
+        <div class="card-header">
+            <h3>Recent Irrigation Events</h3>
+            <a href="{{ url_for('irrigation_page') }}" class="link-sm">All Logs &rarr;</a>
+        </div>
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Zone</th>
+                        <th>Action</th>
+                        <th>Trigger</th>
+                        <th>Water (L)</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+                <tbody id="dashLogsBody">
+                    <tr><td colspan="5" class="muted-text">Loading logs...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </article>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

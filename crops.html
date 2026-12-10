@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}Crop Management — Smart Agriculture System{% endblock %}
+{% block page_title %}Crop Management{% endblock %}
+{% block page_subtitle %}Register crops, monitor growth stages, and configure zone moisture targets{% endblock %}
+
+{% block topbar_actions %}
+<button class="btn btn-primary btn-sm" id="openCropModalBtn" type="button">+ Add New Crop</button>
+{% endblock %}
+
+{% block content %}
+<section class="card toolbar-card">
+    <div class="toolbar-row">
+        <div class="form-group inline-field">
+            <label for="cropSearch">Search Crops</label>
+            <input type="search" id="cropSearch" placeholder="Search by name, variety, or zone...">
+        </div>
+        <div class="form-group inline-field">
+            <label for="cropStatusFilter">Status Filter</label>
+            <select id="cropStatusFilter">
+                <option value="">All Statuses</option>
+                <option value="Healthy">Healthy</option>
+                <option value="Needs Attention">Needs Attention</option>
+                <option value="Harvest Ready">Harvest Ready</option>
+            </select>
+        </div>
+    </div>
+</section>
+
+<section class="card">
+    <div class="card-header">
+        <h3>Registered Farm Crops</h3>
+        <span class="badge badge-success" id="cropCountBadge">0 Crops</span>
+    </div>
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Crop &amp; Variety</th>
+                    <th>Zone</th>
+                    <th>Area (Acres)</th>
+                    <th>Planted Date</th>
+                    <th>Growth Stage</th>
+                    <th>Target Moisture</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="cropsTableBody">
+                <tr><td colspan="8" class="muted-text">Loading crops...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<div class="modal-backdrop" id="cropModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="cropModalTitle">
+        <div class="modal-header">
+            <h3 id="cropModalTitle">Add New Crop</h3>
+            <button type="button" class="modal-close" id="closeCropModal">&times;</button>
+        </div>
+        <form id="cropForm" class="form-grid">
+            <input type="hidden" id="cropId">
+            <div class="form-group">
+                <label for="cropName">Crop Name *</label>
+                <input type="text" id="cropName" required placeholder="e.g., Rice, Tomato, Wheat">
+            </div>
+            <div class="form-group">
+                <label for="cropVariety">Variety</label>
+                <input type="text" id="cropVariety" placeholder="e.g., IR-64, Roma VF">
+            </div>
+            <div class="form-group">
+                <label for="cropZone">Field Zone</label>
+                <select id="cropZone">
+                    <option value="Zone A">Zone A</option>
+                    <option value="Zone B">Zone B</option>
+                    <option value="Zone C">Zone C</option>
+                    <option value="Zone D">Zone D</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="cropArea">Area (Acres)</label>
+                <input type="number" id="cropArea" step="0.1" min="0.1" value="1.5" required>
+            </div>
+            <div class="form-group">
+                <label for="cropPlantedDate">Planted Date</label>
+                <input type="date" id="cropPlantedDate" required>
+            </div>
+            <div class="form-group">
+                <label for="cropStage">Growth Stage</label>
+                <select id="cropStage">
+                    <option value="Seedling">Seedling</option>
+                    <option value="Vegetative">Vegetative</option>
+                    <option value="Tillering">Tillering</option>
+                    <option value="Flowering">Flowering</option>
+                    <option value="Grain Filling">Grain Filling</option>
+                    <option value="Maturity">Maturity</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="cropMoistMin">Target Moisture Min (%)</label>
+                <input type="number" id="cropMoistMin" step="1" min="5" max="90" value="40" required>
+            </div>
+            <div class="form-group">
+                <label for="cropMoistMax">Target Moisture Max (%)</label>
+                <input type="number" id="cropMoistMax" step="1" min="10" max="95" value="70" required>
+            </div>
+            <div class="form-group">
+                <label for="cropStatus">Health Status</label>
+                <select id="cropStatus">
+                    <option value="Healthy">Healthy</option>
+                    <option value="Needs Attention">Needs Attention</option>
+                    <option value="Harvest Ready">Harvest Ready</option>
+                </select>
+            </div>
+            <div class="form-group full-span">
+                <label for="cropNotes">Notes</label>
+                <textarea id="cropNotes" rows="2" placeholder="Irrigation or fertilization notes..."></textarea>
+            </div>
+            <div class="form-actions full-span">
+                <button type="button" class="btn btn-outline" id="cancelCropModal">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="saveCropBtn">Save Crop</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/crops.js') }}"></script>
+{% endblock %}

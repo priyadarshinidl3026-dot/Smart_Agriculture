@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Temperature &amp; Humidity — Smart Agriculture System{% endblock %}
+{% block page_title %}Temperature &amp; Humidity Monitoring{% endblock %}
+{% block page_subtitle %}Track ambient microclimate, heat index, dew point, and rainfall probability{% endblock %}
+
+{% block topbar_actions %}
+<button class="btn btn-outline btn-sm" id="simulateClimateBtn" type="button">Simulate Weather Reading</button>
+{% endblock %}
+
+{% block content %}
+<section class="kpi-grid">
+    <article class="card kpi-card">
+        <span class="kpi-label">Temperature</span>
+        <strong class="kpi-value" id="climateTempVal">--°C</strong>
+        <span class="kpi-sub" id="climateHeatIndex">Heat Index: --°C</span>
+    </article>
+    <article class="card kpi-card">
+        <span class="kpi-label">Relative Humidity</span>
+        <strong class="kpi-value" id="climateHumVal">--%</strong>
+        <span class="kpi-sub" id="climateDewPoint">Dew Point: --°C</span>
+    </article>
+    <article class="card kpi-card">
+        <span class="kpi-label">Rainfall Probability</span>
+        <strong class="kpi-value" id="climateRainVal">--%</strong>
+        <span class="kpi-sub" id="climateWindVal">Wind: -- km/h</span>
+    </article>
+    <article class="card kpi-card">
+        <span class="kpi-label">Microclimate Status</span>
+        <strong class="kpi-value" id="climateConditionVal">--</strong>
+        <span class="kpi-sub" id="climateAdvisoryVal">--</span>
+    </article>
+</section>
+
+<section class="grid-2">
+    <article class="card">
+        <div class="card-header">
+            <h3>Log Temperature &amp; Humidity Reading</h3>
+        </div>
+        <form id="climateForm" class="form-grid">
+            <div class="form-group">
+                <label for="climateZone">Weather Station / Zone</label>
+                <input type="text" id="climateZone" value="Main Weather Station" required>
+            </div>
+            <div class="form-group">
+                <label for="climateTemp">Temperature (°C)</label>
+                <input type="number" id="climateTemp" step="0.1" min="-20" max="60" value="27.5" required>
+            </div>
+            <div class="form-group">
+                <label for="climateHumidity">Humidity (%)</label>
+                <input type="number" id="climateHumidity" step="0.1" min="0" max="100" value="64.0" required>
+            </div>
+            <div class="form-group">
+                <label for="climateRain">Rainfall Probability (%)</label>
+                <input type="number" id="climateRain" step="1" min="0" max="100" value="18" required>
+            </div>
+            <div class="form-group">
+                <label for="climateWind">Wind Speed (km/h)</label>
+                <input type="number" id="climateWind" step="0.5" min="0" max="150" value="7.5" required>
+            </div>
+            <div class="form-actions full-span">
+                <button type="submit" class="btn btn-primary">Record Climate Reading</button>
+            </div>
+        </form>
+    </article>
+
+    <article class="card">
+        <div class="card-header">
+            <h3>Temperature, Humidity &amp; Rain Trend</h3>
+        </div>
+        <div class="chart-box">
+            <canvas id="climateHistoryChart" height="250"></canvas>
+        </div>
+    </article>
+</section>
+
+<section class="card">
+    <div class="card-header">
+        <h3>Climate &amp; Weather History</h3>
+    </div>
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Station</th>
+                    <th>Temp (°C)</th>
+                    <th>Humidity (%)</th>
+                    <th>Heat Index</th>
+                    <th>Dew Point</th>
+                    <th>Rain Prob (%)</th>
+                    <th>Condition</th>
+                    <th>Recorded At</th>
+                </tr>
+            </thead>
+            <tbody id="climateTableBody">
+                <tr><td colspan="8" class="muted-text">Loading climate readings...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/climate.js') }}"></script>
+{% endblock %}

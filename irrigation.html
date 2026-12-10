@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block title %}Irrigation Management — Smart Agriculture System{% endblock %}
+{% block page_title %}Irrigation Management &amp; Automation{% endblock %}
+{% block page_subtitle %}Control water pumps manually or run rain-aware automatic threshold checks{% endblock %}
+
+{% block topbar_actions %}
+<button class="btn btn-primary btn-sm" id="runAutoCheckBtn" type="button">Run Auto-Irrigation Check</button>
+{% endblock %}
+
+{% block content %}
+<section class="kpi-grid">
+    <article class="card kpi-card">
+        <span class="kpi-label">Pump Status</span>
+        <strong class="kpi-value" id="irrPumpStatus">--</strong>
+        <span class="kpi-sub" id="irrActiveZone">Active Zone: --</span>
+    </article>
+    <article class="card kpi-card">
+        <span class="kpi-label">Control Mode</span>
+        <strong class="kpi-value" id="irrMode">--</strong>
+        <span class="kpi-sub" id="irrThresholdSub">Moisture Threshold: --%</span>
+    </article>
+    <article class="card kpi-card">
+        <span class="kpi-label">Zone Soil Moisture</span>
+        <strong class="kpi-value" id="irrMoistureNow">--%</strong>
+        <span class="kpi-sub" id="irrRainNow">Rain Probability: --%</span>
+    </article>
+    <article class="card kpi-card">
+        <span class="kpi-label">Cumulative Water Used</span>
+        <strong class="kpi-value" id="irrWaterTotal">-- L</strong>
+        <span class="kpi-sub" id="irrFlowRate">Flow Rate: -- L/min</span>
+    </article>
+</section>
+
+<section class="grid-2">
+    <article class="card">
+        <div class="card-header">
+            <h3>Manual Pump Control &amp; Automation Rules</h3>
+        </div>
+        <div class="pump-control-panel">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="pumpZoneSelect">Target Field Zone</label>
+                    <select id="pumpZoneSelect">
+                        <option value="Zone A">Zone A</option>
+                        <option value="Zone B">Zone B</option>
+                        <option value="Zone C">Zone C</option>
+                        <option value="Zone D">Zone D</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="pumpDurationInput">Duration (minutes)</label>
+                    <input type="number" id="pumpDurationInput" min="1" max="180" value="20">
+                </div>
+            </div>
+            <div class="btn-group mt-sm">
+                <button type="button" class="btn btn-primary" id="pumpOnBtn">Start Pump (ON)</button>
+                <button type="button" class="btn btn-danger" id="pumpOffBtn">Stop Pump (OFF)</button>
+            </div>
+        </div>
+
+        <hr class="divider">
+
+        <form id="irrSettingsForm" class="form-grid">
+            <div class="form-group">
+                <label for="settingMode">Automation Mode</label>
+                <select id="settingMode">
+                    <option value="AUTO">AUTO (Soil + Rain Aware)</option>
+                    <option value="MANUAL">MANUAL</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="settingThreshold">Moisture Threshold (%)</label>
+                <input type="number" id="settingThreshold" step="0.5" min="5" max="90" required>
+            </div>
+            <div class="form-group">
+                <label for="settingRainCutoff">Rain Cutoff Prob (%)</label>
+                <input type="number" id="settingRainCutoff" step="1" min="10" max="100" required>
+            </div>
+            <div class="form-group">
+                <label for="settingFlowRate">Flow Rate (L/min)</label>
+                <input type="number" id="settingFlowRate" step="1" min="1" max="500" required>
+            </div>
+            <div class="form-actions full-span">
+                <button type="submit" class="btn btn-outline">Save Automation Settings</button>
+            </div>
+        </form>
+    </article>
+
+    <article class="card">
+        <div class="card-header">
+            <h3>Water Usage by Field Zone (Liters)</h3>
+        </div>
+        <div class="chart-box">
+            <canvas id="waterUsageChart" height="270"></canvas>
+        </div>
+    </article>
+</section>
+
+<section class="card">
+    <div class="card-header">
+        <h3>Irrigation Event History</h3>
+    </div>
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Zone</th>
+                    <th>Action</th>
+                    <th>Trigger</th>
+                    <th>Duration</th>
+                    <th>Water Used</th>
+                    <th>Moisture Before &rarr; After</th>
+                    <th>Decision Reason</th>
+                    <th>Time</th>
+                </tr>
+            </thead>
+            <tbody id="irrigationLogsBody">
+                <tr><td colspan="8" class="muted-text">Loading irrigation logs...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/irrigation.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Admin Login — Smart Agriculture System{% endblock %}
+
+{% block public_content %}
+<section class="auth-section">
+    <div class="container auth-container">
+        <div class="card auth-card">
+            <div class="auth-header">
+                <span class="auth-badge">Administrator Portal</span>
+                <h1>Sign In to AgroPulse</h1>
+                <p>Access live field telemetry, irrigation controls, crop management, and recommendations.</p>
+            </div>
+
+            <form method="POST" action="{{ url_for('login', next=request.args.get('next', '')) }}" class="auth-form">
+                <div class="form-group">
+                    <label for="username">Admin Username</label>
+                    <input type="text" id="username" name="username" placeholder="Enter username" required autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-wrap">
+                        <input type="password" id="password" name="password" placeholder="Enter password" required autocomplete="current-password">
+                        <button type="button" class="toggle-password" id="togglePassword" aria-label="Show password">Show</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block btn-lg">Sign In to Dashboard</button>
+            </form>
+
+            {% if show_demo_hint %}
+            <div class="auth-hint">
+                <strong>Local Demo Account:</strong> Use your configured administrator username and password.
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

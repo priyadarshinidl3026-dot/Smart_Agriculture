@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Smart Agriculture Monitoring &amp; Management System{% endblock %}
+
+{% block public_content %}
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="hero-copy">
+            <span class="eyebrow">Precision Farming Platform</span>
+            <h1>Smart Agriculture Monitoring &amp; Management System</h1>
+            <p class="hero-text">
+                Monitor live soil health, track ambient temperature and humidity, automate pump
+                irrigation with rain-aware rules, manage active farm crops, and generate
+                data-driven crop recommendations from one unified dashboard.
+            </p>
+            <div class="hero-actions">
+                {% if is_authenticated %}
+                <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg">Open Farm Dashboard</a>
+                <a href="{{ url_for('recommendations_page') }}" class="btn btn-outline btn-lg">Crop Advisor</a>
+                {% else %}
+                <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg">Admin Login</a>
+                <a href="#features" class="btn btn-outline btn-lg">Explore Modules</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="hero-telemetry card">
+            <div class="card-header">
+                <h3>Live Farm Snapshot</h3>
+                <span class="badge badge-success">SQLite Synced</span>
+            </div>
+            <div class="snapshot-grid">
+                <div class="snapshot-item">
+                    <span class="snapshot-label">Soil Moisture</span>
+                    <strong class="snapshot-value">{{ latest_soil['moisture'] if latest_soil else '--' }}%</strong>
+                    <span class="snapshot-meta">{{ latest_soil['zone'] if latest_soil else 'No Zone' }} &bull; pH {{ latest_soil['ph'] if latest_soil else '--' }}</span>
+                </div>
+                <div class="snapshot-item">
+                    <span class="snapshot-label">Temperature</span>
+                    <strong class="snapshot-value">{{ latest_climate['temperature'] if latest_climate else '--' }}°C</strong>
+                    <span class="snapshot-meta">{{ latest_climate['condition'] if latest_climate else 'Normal' }}</span>
+                </div>
+                <div class="snapshot-item">
+                    <span class="snapshot-label">Humidity</span>
+                    <strong class="snapshot-value">{{ latest_climate['humidity'] if latest_climate else '--' }}%</strong>
+                    <span class="snapshot-meta">Rain Prob: {{ latest_climate['rainfall_probability'] if latest_climate else '--' }}%</span>
+                </div>
+                <div class="snapshot-item">
+                    <span class="snapshot-label">Active Crops &amp; Pump</span>
+                    <strong class="snapshot-value">{{ crop_count }} Crops</strong>
+                    <span class="snapshot-meta">Pump: {{ irrigation['pump_status'] if irrigation else 'OFF' }} ({{ irrigation['mode'] if irrigation else 'AUTO' }})</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="features">
+    <div class="container">
+        <div class="section-head">
+            <h2>Integrated Farm Modules</h2>
+            <p>Built with Python Flask, SQLite persistence, and responsive real-time controls.</p>
+        </div>
+
+        <div class="feature-grid">
+            <a href="{{ url_for('dashboard') }}" class="card feature-card feature-card-link" data-module-url="{{ url_for('dashboard') }}">
+                <div class="feature-icon">📊</div>
+                <h3>Unified Overview Dashboard</h3>
+                <p>Track KPIs, multi-zone soil trends, climate curves, active alerts, and water consumption in real time.</p>
+                <span class="feature-cta">Open Dashboard &rarr;</span>
+            </a>
+            <a href="{{ url_for('crops_page') }}" class="card feature-card feature-card-link" data-module-url="{{ url_for('crops_page') }}">
+                <div class="feature-icon">🌾</div>
+                <h3>Crop Lifecycle Management</h3>
+                <p>Register crops, assign field zones, set moisture targets, and track growth stages from planting to harvest.</p>
+                <span class="feature-cta">Open Crop Management &rarr;</span>
+            </a>
+            <a href="{{ url_for('soil_page') }}" class="card feature-card feature-card-link" data-module-url="{{ url_for('soil_page') }}">
+                <div class="feature-icon">🧪</div>
+                <h3>Soil Monitoring &amp; Validation</h3>
+                <p>Capture moisture, pH, N-P-K, and EC readings with automatic anomaly detection and sensor accuracy scoring.</p>
+                <span class="feature-cta">Open Soil Monitoring &rarr;</span>
+            </a>
+            <a href="{{ url_for('climate_page') }}" class="card feature-card feature-card-link" data-module-url="{{ url_for('climate_page') }}">
+                <div class="feature-icon">🌡️</div>
+                <h3>Temp &amp; Humidity Analytics</h3>
+                <p>Calculate heat index, dew point, and crop stress advisories from ambient temperature, humidity, and rain probability.</p>
+                <span class="feature-cta">Open Temp &amp; Humidity &rarr;</span>
+            </a>
+            <a href="{{ url_for('irrigation_page') }}" class="card feature-card feature-card-link" data-module-url="{{ url_for('irrigation_page') }}">
+                <div class="feature-icon">💧</div>
+                <h3>Smart Irrigation Control</h3>
+                <p>Switch between manual pump overrides and rain-aware automatic irrigation with complete water volume logging.</p>
+                <span class="feature-cta">Open Irrigation Control &rarr;</span>
+            </a>
+            <a href="{{ url_for('recommendations_page') }}" class="card feature-card feature-card-link" data-module-url="{{ url_for('recommendations_page') }}">
+                <div class="feature-icon">✨</div>
+                <h3>Crop Recommendation Engine</h3>
+                <p>Match field soil NPK, pH, moisture, and climate telemetry against agronomic profiles to rank top suitable crops.</p>
+                <span class="feature-cta">Open Crop Recommendation &rarr;</span>
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

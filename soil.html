@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}Soil Monitoring — Smart Agriculture System{% endblock %}
+{% block page_title %}Soil Monitoring &amp; Sensor Accuracy{% endblock %}
+{% block page_subtitle %}Track soil moisture, pH, N-P-K nutrients, electrical conductivity, and sensor validation{% endblock %}
+
+{% block topbar_actions %}
+<button class="btn btn-outline btn-sm" id="simulateSoilBtn" type="button">Simulate Sensor Reading</button>
+{% endblock %}
+
+{% block content %}
+<section class="kpi-grid">
+    <article class="card kpi-card">
+        <span class="kpi-label">Latest Moisture</span>
+        <strong class="kpi-value" id="soilMoistureVal">--%</strong>
+        <span class="kpi-sub" id="soilMoistureStatus">--</span>
+    </article>
+    <article class="card kpi-card">
+        <span class="kpi-label">Soil pH</span>
+        <strong class="kpi-value" id="soilPhVal">--</strong>
+        <span class="kpi-sub" id="soilPhStatus">--</span>
+    </article>
+    <article class="card kpi-card">
+        <span class="kpi-label">NPK Balance (mg/kg)</span>
+        <strong class="kpi-value" id="soilNpkVal">-- / -- / --</strong>
+        <span class="kpi-sub" id="soilNutrientStatus">--</span>
+    </article>
+    <article class="card kpi-card">
+        <span class="kpi-label">Data Accuracy Score</span>
+        <strong class="kpi-value" id="soilAccuracyVal">--%</strong>
+        <span class="kpi-sub" id="soilZoneVal">Zone: --</span>
+    </article>
+</section>
+
+<section class="grid-2">
+    <article class="card">
+        <div class="card-header">
+            <h3>Log Soil Sensor Reading</h3>
+            <span class="badge badge-info">Validated on Save</span>
+        </div>
+        <form id="soilForm" class="form-grid">
+            <div class="form-group">
+                <label for="soilZone">Field Zone</label>
+                <select id="soilZone">
+                    <option value="Zone A">Zone A</option>
+                    <option value="Zone B">Zone B</option>
+                    <option value="Zone C">Zone C</option>
+                    <option value="Zone D">Zone D</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="soilMoisture">Moisture (%)</label>
+                <input type="number" id="soilMoisture" step="0.1" min="0" max="100" value="46.5" required>
+            </div>
+            <div class="form-group">
+                <label for="soilPh">Soil pH</label>
+                <input type="number" id="soilPh" step="0.1" min="0" max="14" value="6.5" required>
+            </div>
+            <div class="form-group">
+                <label for="soilEc">EC Salinity (dS/m)</label>
+                <input type="number" id="soilEc" step="0.05" min="0" max="10" value="1.2" required>
+            </div>
+            <div class="form-group">
+                <label for="soilN">Nitrogen N (mg/kg)</label>
+                <input type="number" id="soilN" step="1" min="0" max="300" value="78" required>
+            </div>
+            <div class="form-group">
+                <label for="soilP">Phosphorus P (mg/kg)</label>
+                <input type="number" id="soilP" step="1" min="0" max="300" value="46" required>
+            </div>
+            <div class="form-group">
+                <label for="soilK">Potassium K (mg/kg)</label>
+                <input type="number" id="soilK" step="1" min="0" max="300" value="52" required>
+            </div>
+            <div class="form-actions full-span">
+                <button type="submit" class="btn btn-primary">Record Soil Reading</button>
+            </div>
+        </form>
+    </article>
+
+    <article class="card">
+        <div class="card-header">
+            <h3>Moisture &amp; Nitrogen History Trend</h3>
+            <select id="soilFilterZone" class="compact-select">
+                <option value="">All Zones</option>
+                <option value="Zone A">Zone A</option>
+                <option value="Zone B">Zone B</option>
+                <option value="Zone C">Zone C</option>
+                <option value="Zone D">Zone D</option>
+            </select>
+        </div>
+        <div class="chart-box">
+            <canvas id="soilHistoryChart" height="260"></canvas>
+        </div>
+    </article>
+</section>
+
+<section class="card">
+    <div class="card-header">
+        <h3>Soil Telemetry Log</h3>
+    </div>
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Zone</th>
+                    <th>Moisture (%)</th>
+                    <th>pH</th>
+                    <th>N / P / K</th>
+                    <th>EC</th>
+                    <th>Accuracy</th>
+                    <th>Validation</th>
+                    <th>Recorded At</th>
+                </tr>
+            </thead>
+            <tbody id="soilTableBody">
+                <tr><td colspan="8" class="muted-text">Loading soil readings...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/soil.js') }}"></script>
+{% endblock %}
