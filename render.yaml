@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: agropulse-smart-agriculture
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn wsgi:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
+    healthCheckPath: /api/health
+    disk:
+      name: agropulse-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: RENDER
+        value: "true"
+      - key: FLASK_DEBUG
+        value: "0"
+      - key: TEMPLATES_AUTO_RELOAD
+        value: "0"
+      - key: SESSION_COOKIE_SECURE
+        value: "1"
+      - key: SHOW_DEMO_HINT
+        value: "0"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_PATH
+        value: /var/data/smart_agriculture.db
+      - key: RESTORE_DB_SOURCE
+        value: ""
+      - key: ADMIN_USERNAME
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_FULL_NAME
+        value: Farm Administrator
